@@ -1,21 +1,14 @@
 class Solution:
     def wordBreak(self, s: str, wordDict: list[str]) -> bool:
+        n = len(s)
         wordDict = set(wordDict)
-        dp = [False] * (len(s) + 1)
+        dp = [False] * (n + 1)
         dp[0] = True
 
-        while True:
-            ndp = [False] * (len(s) + 1)
-            for i, state in enumerate(dp):
-                if not state:
-                    continue
-                for word in wordDict:
-                    if s[i:].startswith(word):
-                        ndp[i + len(word)] = True
-            if ndp[len(s)]:
-                return True
-            if dp == ndp:
-                break
-            dp = ndp
-
-        return False
+        for i in range(n):
+            if not dp[i]:
+                continue
+            for word in wordDict:
+                if s.startswith(word, i):
+                    dp[i + len(word)] = True
+        return dp[n]
