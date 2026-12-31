@@ -9,11 +9,9 @@ class Solution:
         dp[0] = True
 
         for n in nums:
-            ndp = dp.copy()
-            for i, state in enumerate(dp):
-                if i + n > target or not state:
+            for i in range(target, -1, -1):
+                if i + n > target or not dp[i]:
                     continue
-                ndp[i + n] = True
-            dp = ndp
+                dp[i + n] = True
 
         return dp[target]
