@@ -1,6 +1,12 @@
-from math import comb
-
-
 class Solution:
     def uniquePaths(self, m: int, n: int) -> int:
-        return comb(m + n - 2, m - 1)
+        dp = [[0] * n for _ in range(m)]
+        dp[0][0] = 1
+
+        for i in range(m):
+            for j in range(n):
+                if 0 <= i + 1 < m:
+                    dp[i + 1][j] += dp[i][j]
+                if 0 <= j + 1 < n:
+                    dp[i][j + 1] += dp[i][j]
+        return dp[m - 1][n - 1]
